@@ -19,56 +19,58 @@
   \begin{tikzpicture}[
       font=\rmfamily,
       >={Latex[length=2.8mm]},
-      stepbox/.style={rounded corners=3pt, minimum width=3.0cm, minimum height=1.2cm,
+      stepbox/.style={rounded corners=3pt, minimum width=3.3cm, minimum height=1.4cm,
                   inner sep=2pt, align=center,
-                  draw=lrGray!55, fill=black!5, text=black!80, font=\LARGE},
-      zb/.style={rounded corners=3pt, minimum width=3.1cm, minimum height=1.3cm,
+                  draw=lrGray!55, fill=black!5, text=black!80, font=\huge},
+      zb/.style={rounded corners=3pt, minimum width=3.4cm, minimum height=1.5cm,
                  align=center, inner sep=2pt,
-                 draw=lrBlue, line width=1.1pt, fill=lrBlue!8},
+                 draw=lrBlue, line width=1.2pt, fill=lrBlue!8},
       % carril de K fijo: cajas chicas, usadas vs. desperdiciadas
-      zsmall/.style={rounded corners=2.5pt, minimum width=1.75cm, minimum height=1.15cm,
+      zsmall/.style={rounded corners=2.5pt, minimum width=2.0cm, minimum height=1.35cm,
                  align=center, inner sep=1pt,
-                 draw=lrBlue, line width=1.1pt, fill=lrBlue!8},
-      zwaste/.style={rounded corners=2.5pt, minimum width=1.75cm, minimum height=1.15cm,
+                 draw=lrBlue, line width=1.2pt, fill=lrBlue!8},
+      zwaste/.style={rounded corners=2.5pt, minimum width=2.0cm, minimum height=1.35cm,
                  align=center, inner sep=1pt,
-                 draw=lrGray!55, line width=0.9pt, dash pattern=on 3pt off 2.5pt,
+                 draw=lrGray!55, line width=1.0pt, dash pattern=on 3pt off 2.5pt,
                  fill=black!3},
       ans/.style={rounded corners=3pt, fill=lrBlueDk, text=white,
-                  minimum width=2.3cm, minimum height=1.3cm, font=\LARGE\bfseries},
-      title/.style={anchor=west, font=\huge\bfseries},
-      sub/.style={anchor=west, font=\LARGE, text=lrLabel},
-      lam/.style={anchor=north, font=\LARGE, text=lrRaspDk},
+                  minimum width=2.6cm, minimum height=1.5cm, font=\huge\bfseries},
+      title/.style={anchor=west, font=\Huge\bfseries},
+      sub/.style={anchor=west, font=\huge, text=lrLabel},
+      lam/.style={anchor=north, font=\huge, text=lrRaspDk},
     ]
 
     % ---------- entrada compartida (izquierda, centrada sobre los tres carriles) ----------
+    % Nodos y fuentes agrandados (no el espaciado entre carriles) para
+    % aprovechar el alto disponible en la columna del poster.
     \node[rounded corners=4pt, draw=black!30, fill=black!4,
-          minimum width=2.9cm, minimum height=1.5cm, font=\LARGE\bfseries,
-          text=lrLabel] (prob) at (1.1,-2.15) {PROBLEMA};
+          minimum width=3.2cm, minimum height=1.7cm, font=\huge\bfseries,
+          text=lrLabel] (prob) at (1.1,-3.78) {PROBLEMA};
 
     % ================= carril 1: CoT explícita =================
-    \node[title, text=lrGray] at (4.1,3.35) {Chain of Thought explícita};
-    \node[sub]                at (4.1,2.75) {texto discreto, presupuesto fijo};
+    \node[title, text=lrGray] at (4.1,3.90) {Chain of Thought explícita};
+    \node[sub]                at (4.1,3.05) {texto discreto, presupuesto fijo};
 
-    \node[stepbox] (e1) at (5.7,1.55)   {$12\times 3$};
-    \node[stepbox] (e2) at (9.7,1.55)   {$9\times 2$};
-    \node[stepbox] (e3) at (13.7,1.55)  {$36+18$};
-    \node[ans]  (ea) at (17.5,1.55) {54};
+    \node[stepbox] (e1) at (5.7,1.50)   {$12\times 3$};
+    \node[stepbox] (e2) at (9.7,1.50)   {$9\times 2$};
+    \node[stepbox] (e3) at (13.7,1.50)  {$36+18$};
+    \node[ans]  (ea) at (17.5,1.50) {54};
 
     \draw[->,lrGray, line width=1.1pt] (e1)--(e2);
     \draw[->,lrGray, line width=1.1pt] (e2)--(e3);
     \draw[->,lrInk,  line width=1.1pt] (e3)--(ea);
 
     % ================= carril 2: latente con K fijo =================
-    \node[title, text=lrGray] at (4.1,-0.15) {Latente con $K$ fijo};
-    \node[sub]                at (4.1,-0.75) {el mismo presupuesto para todo problema};
+    \node[title, text=lrGray] at (4.1,-0.55) {Latente con $K$ fijo};
+    \node[sub]                at (4.1,-1.42) {el mismo presupuesto para todo problema};
 
-    \node[zsmall] (f1) at (5.15,-2.15) {};
-    \node[zsmall] (f2) at (7.25,-2.15) {};
-    \node[zwaste] (f3) at (9.35,-2.15) {};
-    \node[zwaste] (f4) at (11.45,-2.15) {};
-    \node[zwaste] (f5) at (13.55,-2.15) {};
-    \node[zwaste] (f6) at (15.65,-2.15) {};
-    \node[ans]    (fa) at (18.1,-2.15) {54};
+    \node[zsmall] (f1) at (5.15,-2.8) {};
+    \node[zsmall] (f2) at (7.25,-2.8) {};
+    \node[zwaste] (f3) at (9.35,-2.8) {};
+    \node[zwaste] (f4) at (11.45,-2.8) {};
+    \node[zwaste] (f5) at (13.55,-2.8) {};
+    \node[zwaste] (f6) at (15.65,-2.8) {};
+    \node[ans]    (fa) at (18.1,-2.8) {54};
 
     % glifo de vector sólo en los pasos que realmente se usan
     \foreach \n in {f1,f2}{
@@ -86,17 +88,17 @@
     % llave: los pasos que sobran
     \draw[decorate, decoration={brace, amplitude=6pt, mirror}, lrRasp, line width=1.1pt]
       ([yshift=-2mm]f3.south west) -- ([yshift=-2mm]f6.south east)
-      node[midway, below=9pt, font=\LARGE\bfseries, text=lrRaspDk]
+      node[midway, below=9pt, font=\huge\bfseries, text=lrRaspDk]
       {4 pasos desperdiciados};
 
     % ================= carril 3: latente adaptativo =================
-    \node[title, text=lrBlueDk] at (4.1,-5.25) {Latente adaptativo \textnormal{(este trabajo)}};
-    \node[sub]                  at (4.1,-5.85) {vectores continuos, presupuesto adaptativo};
+    \node[title, text=lrBlueDk] at (4.1,-6.38) {Latente adaptativo \textnormal{(este trabajo)}};
+    \node[sub]                  at (4.1,-7.26) {vectores continuos, presupuesto adaptativo};
 
-    \node[zb] (z1) at (5.7,-7.25)   {};
-    \node[zb] (z2) at (9.7,-7.25)   {};
-    \node[zb] (z3) at (13.7,-7.25)  {};
-    \node[ans](za) at (17.5,-7.25) {54};
+    \node[zb] (z1) at (5.7,-9.06)   {};
+    \node[zb] (z2) at (9.7,-9.06)   {};
+    \node[zb] (z3) at (13.7,-9.06)  {};
+    \node[ans](za) at (17.5,-9.06) {54};
 
     \foreach \n/\lbl in {z1/1, z2/2, z3/3}{
       \node[text=lrBlueDk, font=\Huge\itshape] at ([xshift=8mm]\n.center) {$z_{\lbl}$};
@@ -109,14 +111,14 @@
     \draw[->,lrInk,  line width=1.1pt] (z3)--(za);
 
     % ---------- cabeza de halting ----------
-    \node[rounded corners=5pt, draw=lrRasp, line width=1.1pt, fill=lrRasp!10,
-          anchor=north, minimum width=13cm, minimum height=1.3cm, inner sep=8pt,
-          text=lrRaspDk, font=\LARGE] (halt) at (9.7,-9.0)
+    \node[rounded corners=5pt, draw=lrRasp, line width=1.2pt, fill=lrRasp!10,
+          anchor=north, minimum width=14cm, minimum height=1.5cm, inner sep=8pt,
+          text=lrRaspDk, font=\huge] (halt) at (9.7,-11.85)
       {{\bfseries Cabeza de halting} \; corta cuando $\sum_{j\le k}\lambda_j \ge \tau$};
 
     \foreach \n/\lam in {z1/{\lambda_1{=}0.1}, z2/{\lambda_2{=}0.3}, z3/{\lambda_3{=}0.9}}{
       \draw[lrRasp, dashed, line width=0.9pt] (\n.south) -- (\n.south|-halt.north);
-      \node[lam, anchor=west] at ([xshift=1.8mm, yshift=-5mm]\n.south) {$\lam$};
+      \node[lam, anchor=west] at ([xshift=1.8mm, yshift=-8mm]\n.south) {$\lam$};
     }
     \draw[->,lrRasp, line width=1.1pt] (halt.east) to[out=0,in=-90] (za.south);
 
